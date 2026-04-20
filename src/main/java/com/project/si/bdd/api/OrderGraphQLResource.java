@@ -8,6 +8,7 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import org.eclipse.microprofile.graphql.GraphQLApi;
 import org.eclipse.microprofile.graphql.Mutation;
+import org.eclipse.microprofile.graphql.Query;
 
 @GraphQLApi
 @ApplicationScoped
@@ -15,6 +16,11 @@ public class OrderGraphQLResource {
 
     @Inject
     OrderOrchestrationService orderOrchestrationService;
+
+    @Query("health")
+    public String health() {
+        return "OK";
+    }
 
     @Mutation("createOrder")
     public OrderResponse createOrder(CreateOrderRequest input) {

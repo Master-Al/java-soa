@@ -1,21 +1,24 @@
-# Quarkus Camel ETL Design Pattern
+# Quarkus Camel SOA Design Pattern
 
-This project models a simple ETL pipeline using Apache Camel inside Quarkus. The design keeps the flow explicit with one extractor, one transformer, one loader, and a Camel route that wires them together.
+This project models a Service Oriented Architecture flow using Quarkus, SmallRye GraphQL, Apache Camel, and Cucumber BDD tests.
 
 ## Structure
-- `src/main/java/com/project/si/bdd/etl/extract` - Single ETL message DTO.
-- `src/main/java/com/project/si/bdd/etl/transform` - Simple transformer.
-- `src/main/java/com/project/si/bdd/etl/load` - Simple in-memory loader.
-- `src/main/java/com/project/si/bdd/etl/route` - Camel route that executes extract, transform, and load in order.
-- `src/test/resources/features/etl.feature` - BDD feature.
-- `src/test/java/com/project/si/bdd/etl/EtlCucumberTest.java` - Cucumber JUnit Platform suite.
-- `src/test/java/com/project/si/bdd/etl/EtlStepDefinitions.java` - step definitions that run the Camel route.
+
+- `src/main/java/com/project/si/bdd/api` - GraphQL service contract.
+- `src/main/java/com/project/si/bdd/dto` - service request and response DTOs.
+- `src/main/java/com/project/si/bdd/route` - Camel route that orchestrates the service flow.
+- `src/main/java/com/project/si/bdd/service` - inventory, payment, shipping, and orchestration services.
+- `src/main/java/com/project/si/bdd/processor` - order validation processor.
+- `src/test/resources/features/order-processing.feature` - BDD feature.
+- `src/test/java/com/project/si/bdd/etl/CucumberTest.java` - Quarkus Cucumber runner.
+- `src/test/java/com/project/si/bdd/etl/OrderSteps.java` - BDD step definitions.
 
 ## BDD Test
+
 Run the BDD suite:
 
 ```bash
 mvn test
 ```
 
-The feature validates that raw payloads are normalized by the transformer and stored by the loader.
+The feature validates successful order creation and service-contract rejection for invalid quantity.

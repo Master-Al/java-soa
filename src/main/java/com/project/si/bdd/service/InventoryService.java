@@ -4,9 +4,9 @@ import com.project.si.bdd.dto.OrderRequest;
 import jakarta.enterprise.context.ApplicationScoped;
 
 @ApplicationScoped
-public class PaymentService {
+public class InventoryService {
 
-    public boolean charge(OrderRequest request) {
-        return true;
+    public boolean reserve(OrderRequest request) {
+        return request.getQuantity() <= 10;
     }
 }
